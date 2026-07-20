@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictor FC - Sistema Analítico de Selecciones</title>
+    <meta name="description" content="Sistema de análisis estadístico avanzado y predicción deportiva para selecciones nacionales élite: España, Argentina, Francia e Inglaterra.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet (Netlify relative path) -->
+    <link rel="stylesheet" href="./styles/styles.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PapaParse CDN for CSV parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="trophy" class="logo-icon"></i>
+                    <span class="logo-text">PREDICTOR <span class="logo-accent">FC</span></span>
+                </div>
+                <button class="mobile-close-btn" id="mobileCloseBtn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#inicio" class="nav-item active" data-view="inicio">
+                    <i data-lucide="home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="#selecciones" class="nav-item" data-view="selecciones">
+                    <i data-lucide="users"></i>
+                    <span>Selecciones</span>
+                </a>
+                <a href="#estadisticas" class="nav-item" data-view="estadisticas">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>Estadísticas</span>
+                </a>
+                <a href="#agregar-datos" class="nav-item" data-view="agregar-datos">
+                    <i data-lucide="file-plus-2"></i>
+                    <span>Agregar Datos</span>
+                </a>
+                <a href="#analisis" class="nav-item" data-view="analisis">
+                    <i data-lucide="calculator"></i>
+                    <span>Módulo de Análisis</span>
+                </a>
+                <a href="#predicciones" class="nav-item" data-view="predicciones">
+                    <i data-lucide="dribbble"></i>
+                    <span>Predicciones</span>
+                </a>
+                <a href="#fuentes" class="nav-item" data-view="fuentes">
+                    <i data-lucide="book-open"></i>
+                    <span>Fuentes Utilizadas</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggleBtn" aria-label="Cambiar tema">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                    <span class="theme-text">Modo Claro</span>
+                </button>
+                <div class="system-status">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">Base de datos al día</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="top-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h1 class="header-title" id="pageHeaderTitle">Inicio</h1>
+                <div class="user-profile">
+                    <span class="db-badge">v1.2.0 (Estadísticas 2026)</span>
+                </div>
+            </header>
+
+            <!-- Dynamic Screens Container -->
+            <div class="screens-container">
+
+                <!-- 1. INICIO SCREEN -->
+                <section id="view-inicio" class="view-section active">
+                    <div class="hero-banner">
+                        <div class="hero-content">
+                            <span class="hero-badge"><i data-lucide="sparkles"></i> Inteligencia Analítica Deportiva</span>
+                            <h2 class="hero-title">Predicción de Selecciones Nacionales</h2>
+                            <p class="hero-desc">Explora el rendimiento estadístico detallado y ejecuta simulaciones predictivas avanzadas para Argentina, España, Francia e Inglaterra con datos reales y actualizados.</p>
+                            <div class="hero-actions">
+                                <button class="btn btn-primary" onclick="appNavigateTo('predicciones')">
+                                    <i data-lucide="play-circle"></i> Comenzar Simulación
+                                </button>
+                                <button class="btn btn-secondary" onclick="appNavigateTo('selecciones')">
+                                    Ver Plantillas
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-title-wrapper">
+                        <h3>Selecciones del Ecosistema</h3>
+                        <p>Las 4 potencias que protagonizan el análisis predictivo de este sistema</p>
+                    </div>
+
+                    <div class="teams-grid-home">
+                        <!-- Argentina Home Card -->
+                        <div class="team-mini-card" style="--team-accent: #75AADB" onclick="appNavigateTo('selecciones', 'argentina')">
+                            <div class="team-mini-flag-wrap">
+                                <img src="https://flagcdn.com/ar.svg" alt="Bandera de Argentina">
+                            </div>
+                            <div class="team-mini-info">
+                                <h4>Argentina</h4>
+                                <span class="badge-rank">Rank #1 FIFA</span>
+                            </div>
+                            <div class="team-mini-stats">
+                                <div><span class="label">GF</span><span class="val">68</span></div>
+                                <div><span class="label">GC</span><span class="val">14</span></div>
+                                <div><span class="label">Posesión</span><span class="val">57.7%</span></div>
+                            </div>
+                            <i data-lucide="chevron-right" class="card-arrow"></i>
+                        </div>
+                        <!-- Spain Home Card -->
+                        <div class="team-mini-card" style="--team-accent: #C60B1E" onclick="appNavigateTo('selecciones', 'spain')">
+                            <div class="team-mini-flag-wrap">
+                                <img src="https://flagcdn.com/es.svg" alt="Bandera de España">
+                            </div>
+                            <div class="team-mini-info">
+                                <h4>España</h4>
+                                <span class="badge-rank">Rank #2 FIFA</span>
+                            </div>
+                            <div class="team-mini-stats">
+                                <div><span class="label">GF</span><span class="val">74</span></div>
+                                <div><span class="label">GC</span><span class="val">21</span></div>
+                                <div><span class="label">Posesión</span><span class="val">53.0%</span></div>
+                            </div>
+                            <i data-lucide="chevron-right" class="card-arrow"></i>
+                        </div>
+                        <!-- France Home Card -->
+                        <div class="team-mini-card" style="--team-accent: #002395" onclick="appNavigateTo('selecciones', 'france')">
+                            <div class="team-mini-flag-wrap">
+                                <img src="https://flagcdn.com/fr.svg" alt="Bandera de Francia">
+                            </div>
+                            <div class="team-mini-info">
+                                <h4>Francia</h4>
+                                <span class="badge-rank">Rank #3 FIFA</span>
+                            </div>
+                            <div class="team-mini-stats">
+                                <div><span class="label">GF</span><span class="val">65</span></div>
+                                <div><span class="label">GC</span><span class="val">18</span></div>
+                                <div><span class="label">Posesión</span><span class="val">50.8%</span></div>
+                            </div>
+                            <i data-lucide="chevron-right" class="card-arrow"></i>
+                        </div>
+                        <!-- England Home Card -->
+                        <div class="team-mini-card" style="--team-accent: #0B162A" onclick="appNavigateTo('selecciones', 'england')">
+                            <div class="team-mini-flag-wrap">
+                                <img src="https://flagcdn.com/gb-eng.svg" alt="Bandera de Inglaterra">
+                            </div>
+                            <div class="team-mini-info">
+                                <h4>Inglaterra</h4>
+                                <span class="badge-rank">Rank #4 FIFA</span>
+                            </div>
+                            <div class="team-mini-stats">
+                                <div><span class="label">GF</span><span class="val">58</span></div>
+                                <div><span class="label">GC</span><span class="val">24</span></div>
+                                <div><span class="label">Posesión</span><span class="val">54.9%</span></div>
+                            </div>
+                            <i data-lucide="chevron-right" class="card-arrow"></i>
+                        </div>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feat-icon-wrap"><i data-lucide="cpu"></i></div>
+                            <h4>Algoritmo de Poisson</h4>
+                            <p>Utiliza distribuciones probabilísticas matemáticas Poisson para calcular las expectativas de goles basados en fortalezas relativas de ataque y defensa.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feat-icon-wrap"><i data-lucide="sliders"></i></div>
+                            <h4>Actualizaciones en Tiempo Real</h4>
+                            <p>Modifica el rendimiento de cualquier equipo a través de formularios o subiendo archivos de datos para ver instantáneamente cómo impacta las predicciones futuras.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feat-icon-wrap"><i data-lucide="trending-up"></i></div>
+                            <h4>Visualizaciones Premium</h4>
+                            <p>Gráficos de radar comparativos, evolución de rendimientos y paneles interactivos diseñados para el análisis táctico avanzado.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. SELECCIONES SCREEN -->
+                <section id="view-selecciones" class="view-section">
+                    <div class="tabs-container">
+                        <div class="tabs-list" id="teamsTabsList">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <div id="teamDetailsContent" class="team-details-content">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </section>
+
+                <!-- 3. ESTADISTICAS SCREEN -->
+                <section id="view-estadisticas" class="view-section">
+                    <div class="stats-overview-grid">
+                        <div class="stat-box-summary card">
+                            <h4>Total de Goles Anotados</h4>
+                            <div class="metric-big" id="totalGoalsMetric">--</div>
+                            <p class="metric-desc">Goles acumulados en el ciclo de análisis</p>
+                        </div>
+                        <div class="stat-box-summary card">
+                            <h4>Promedio de Posesión General</h4>
+                            <div class="metric-big" id="avgPossessionMetric">--%</div>
+                            <p class="metric-desc">Media aritmética del ecosistema</p>
+                        </div>
+                        <div class="stat-box-summary card">
+                            <h4>Rendimiento Ofensivo Líder</h4>
+                            <div class="metric-big" id="topScoringTeamMetric">--</div>
+                            <p class="metric-desc">Equipo con mayor promedio de goles anotados</p>
+                        </div>
+                        <div class="stat-box-summary card">
+                            <h4>Muralla Defensiva</h4>
+                            <div class="metric-big" id="bestDefendingTeamMetric">--</div>
+                            <p class="metric-desc">Equipo con menor promedio de goles recibidos</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-charts-grid">
+                        <div class="chart-card card">
+                            <h3><i data-lucide="shield-check"></i> Comparación de Perfil de Rendimiento (Radar)</h3>
+                            <p class="chart-subtitle">Análisis multidimensional de las estadísticas promedio normalizadas</p>
+                            <div class="chart-wrapper">
+                                <canvas id="radarCompareChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card card">
+                            <h3><i data-lucide="sparkles"></i> Goles Anotados vs Recibidos (Promedios)</h3>
+                            <p class="chart-subtitle">Capacidad ofensiva versus solidez defensiva por partido</p>
+                            <div class="chart-wrapper">
+                                <canvas id="barGoalsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card card full-width-chart">
+                            <h3><i data-lucide="target"></i> Precisión de Pases y Posesión Promedio</h3>
+                            <p class="chart-subtitle">Comparativa directa del control del esférico e hilos del juego</p>
+                            <div class="chart-wrapper">
+                                <canvas id="bubbleControlChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card table-card">
+                        <h3>Tabla General de Comparación Directa</h3>
+                        <div class="table-scroll-container">
+                            <table class="data-table" id="comparisonDataTable">
+                                <thead>
+                                    <tr>
+                                        <th>Selección</th>
+                                        <th>Rank FIFA</th>
+                                        <th>Partidos</th>
+                                        <th>Victorias</th>
+                                        <th>Empates</th>
+                                        <th>Derrotas</th>
+                                        <th>Goles F.</th>
+                                        <th>Goles C.</th>
+                                        <th>Dif Goles</th>
+                                        <th>Posesión %</th>
+                                        <th>Prec. Pase %</th>
+                                        <th>Tiros (Arco)</th>
+                                        <th>Vallas Inv.</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. AGREGAR DATOS SCREEN -->
+                <section id="view-agregar-datos" class="view-section">
+                    <div class="split-layout">
+                        <!-- Left pane: Forms -->
+                        <div class="split-left">
+                            <div class="card form-card">
+                                <h3><i data-lucide="edit-3"></i> Formulario de Actualización Manual</h3>
+                                <p class="card-subtitle">Actualiza directamente los indicadores clave de una selección nacional.</p>
+                                
+                                <form id="manualStatsForm" class="interactive-form">
+                                    <div class="form-group">
+                                        <label for="formTeamSelect">Seleccionar Selección</label>
+                                        <select id="formTeamSelect" required>
+                                            <option value="" disabled selected>Selecciona un equipo...</option>
+                                            <option value="argentina">Argentina</option>
+                                            <option value="spain">España</option>
+                                            <option value="france">Francia</option>
+                                            <option value="england">Inglaterra</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-grid-2">
+                                        <div class="form-group">
+                                            <label for="formMatches">Partidos Disputados</label>
+                                            <input type="number" id="formMatches" min="0" required placeholder="Ej: 30">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="formWins">Victorias</label>
+                                            <input type="number" id="formWins" min="0" required placeholder="Ej: 22">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="formDraws">Empates</label>
+                                            <input type="number" id="formDraws" min="0" required placeholder="Ej: 5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="formLosses">Derrotas</label>
+                                            <input type="number" id="formLosses" min="0" required placeholder="Ej: 3">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-grid-2">
+                                        <div class="form-group">
+                                            <label for="formGoalsScored">Goles Anotados</label>
+                                            <input type="number" id="formGoalsScored" min="0" required placeholder="Ej: 60">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="formGoalsConceded">Goles Recibidos</label>
+                                            <input type="number" id="formGoalsConceded" min="0" required placeholder="Ej: 15">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-grid-2">
+                                        <div class="form-group">
+                                            <label for="formPossession">Posesión Promedio (%)</label>
+                                            <input type="number" id="formPossession" min="0" max="100" step="0.1" required placeholder="Ej: 56.5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="formPassAccuracy">Precisión de Pase (%)</label>
+                                            <input type="number" id="formPassAccuracy" min="0" max="100" step="0.1" required placeholder="Ej: 88.2">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-grid-3">
+                                        <div class="form-group">
+                                            <label for="formShots">Tiros / Partido</label>
+                                            <input type="number" id="formShots" min="0" step="0.1" required placeholder="Ej: 13.5">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="formShotsOnTarget">Tiros a Puerta / Part.</label>
+                                            <input type="number" id="formShotsOnTarget" min="0" step="0.1" required placeholder="Ej: 5.2">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="formCleanSheets">Porterías en Cero</label>
+                                            <input type="number" id="formCleanSheets" min="0" required placeholder="Ej: 12">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="formRanking">Ranking FIFA</label>
+                                        <input type="number" id="formRanking" min="1" required placeholder="Ej: 1">
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i data-lucide="check"></i> Actualizar Base de Datos
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right pane: File upload / Integrations -->
+                        <div class="split-right">
+                            <div class="card uploader-card">
+                                <h3><i data-lucide="file-text"></i> Importación de Datos Avanzada</h3>
+                                <p class="card-subtitle">Arrastra o selecciona archivos estadísticos para integrarlos al modelo predictivo.</p>
+                                
+                                <div class="drop-zone" id="fileDropZone">
+                                    <i data-lucide="upload-cloud" class="upload-icon"></i>
+                                    <p class="drop-text">Arrastra aquí tus archivos o haz clic para buscar</p>
+                                    <span class="file-types-hint">CSV, Excel (.xlsx/.xls), PDF, Imágenes (.png/.jpg) o Documentos (.txt)</span>
+                                    <input type="file" id="fileInput" class="file-hidden-input" accept=".csv,.xlsx,.xls,.pdf,.png,.jpg,.jpeg,.txt">
+                                </div>
+
+                                <div class="form-group url-input-group">
+                                    <label for="urlInput">Importar desde Enlace Web (URL)</label>
+                                    <div class="url-input-container">
+                                        <input type="url" id="urlInput" placeholder="https://fbref.com/es/equipos/..." class="url-styled-input">
+                                        <button class="btn btn-secondary" id="btnUrlImport">Analizar URL</button>
+                                    </div>
+                                </div>
+
+                                <!-- Real-time Feedback Log -->
+                                <div class="integration-log-card" id="integrationLogCard">
+                                    <div class="log-header">
+                                        <h5>Historial de Procesamiento e Integración</h5>
+                                        <button class="btn-text" id="clearLogBtn">Limpiar log</button>
+                                    </div>
+                                    <div class="log-content" id="logContent">
+                                        <div class="log-entry system"><span class="time">[Sistema]</span> Cargador listo. Esperando archivos para ingesta...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. MODULO DE ANÁLISIS SCREEN -->
+                <section id="view-analisis" class="view-section">
+                    <div class="analysis-dashboard">
+                        <div class="card explanation-card">
+                            <h3><i data-lucide="info"></i> ¿Cómo funciona el Modelo de Predicción?</h3>
+                            <p>El núcleo de predicción del sistema utiliza un enfoque basado en <strong>Distribución de Poisson</strong>. La probabilidad de que una selección marque un número específico de goles se calcula utilizando su expectativa goleadora individual (Lambda, \(\lambda\)).</p>
+                            
+                            <div class="formula-box">
+                                <span class="formula">\[P(k; \lambda) = \frac{\lambda^k e^{-\lambda}}{k!}\]</span>
+                                <p>Donde <strong>\(k\)</strong> es la cantidad de goles y <strong>\(\lambda\)</strong> es la expectativa de goles por partido, ajustada dinámicamente.</p>
+                            </div>
+
+                            <p>Nuestros coeficientes de expectativa de goles se calibran según:</p>
+                            <ul class="styled-list">
+                                <li><strong>Índice de Fuerza Ofensiva (IFO):</strong> Calculado a partir de los goles anotados por partido, ajustado con los disparos al arco promedio y la efectividad de pase.</li>
+                                <li><strong>Índice de Fuerza Defensiva (IFD):</strong> Evaluado usando los goles concededidos promedio y el porcentaje de partidos con la portería en cero.</li>
+                                <li><strong>Modificadores de Control y Estatus:</strong> Ajustes basados en la posesión promedio (dominio del juego), Ranking FIFA y valor económico de la plantilla (indicador de profundidad del banquillo).</li>
+                                <li><strong>Rendimiento Reciente (Inercia):</strong> Peso incremental de los últimos 10 encuentros disputados oficiales.</li>
+                            </ul>
+                        </div>
+
+                        <div class="section-title-wrapper mt-4">
+                            <h3>Métricas de Poder Calibradas</h3>
+                            <p>Coeficientes matemáticos calculados actualmente a partir de las estadísticas</p>
+                        </div>
+
+                        <div class="power-ratings-grid" id="powerRatingsGrid">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. PREDICCIONES SCREEN -->
+                <section id="view-predicciones" class="view-section">
+                    
+                    <!-- Automatic Predictions (Mundial Matchups) -->
+                    <div class="section-title-wrapper">
+                        <h3>Simulación Automática: Instancia Final del Mundial</h3>
+                        <p>Simulaciones oficiales para los dos últimos duelos del campeonato mundial con los datos vigentes</p>
+                    </div>
+
+                    <div class="predictions-auto-container">
+                        <!-- Final Match Card -->
+                        <div class="match-prediction-card card featured-match">
+                            <div class="match-stage-badge">GRAN FINAL DEL MUNDIAL</div>
+                            <div class="matchup-header">
+                                <div class="matchup-team" id="finalTeam1">
+                                    <img src="" alt="" class="matchup-flag">
+                                    <span class="matchup-name">--</span>
+                                </div>
+                                <div class="matchup-vs">VS</div>
+                                <div class="matchup-team" id="finalTeam2">
+                                    <img src="" alt="" class="matchup-flag">
+                                    <span class="matchup-name">--</span>
+                                </div>
+                            </div>
+
+                            <div class="matchup-probability-bar">
+                                <div class="prob-segment win-a" id="finalProbBarA" style="width: 40%">--%</div>
+                                <div class="prob-segment draw" id="finalProbBarDraw" style="width: 20%">--%</div>
+                                <div class="prob-segment win-b" id="finalProbBarB" style="width: 40%">--%</div>
+                            </div>
+                            <div class="prob-labels-legend">
+                                <span>Victoria A</span>
+                                <span>Empate</span>
+                                <span>Victoria B</span>
+                            </div>
+
+                            <div class="prediction-outcome-details">
+                                <div class="expected-score-box">
+                                    <span class="box-title">Marcador Estimado</span>
+                                    <span class="box-score" id="finalExpectedScore">-- - --</span>
+                                </div>
+                                <div class="outcome-winner-box">
+                                    <span class="box-title">Ganador Pronosticado</span>
+                                    <span class="box-winner-badge" id="finalPredictedWinner">--</span>
+                                </div>
+                            </div>
+
+                            <div class="prediction-justification-box">
+                                <h5>Justificación Estadística del Algoritmo</h5>
+                                <p id="finalJustificationText">Calculando...</p>
+                            </div>
+                        </div>
+
+                        <!-- 3rd Place Match Card -->
+                        <div class="match-prediction-card card">
+                            <div class="match-stage-badge second-tier">TERCER Y CUARTO PUESTO</div>
+                            <div class="matchup-header">
+                                <div class="matchup-team" id="thirdTeam1">
+                                    <img src="" alt="" class="matchup-flag">
+                                    <span class="matchup-name">--</span>
+                                </div>
+                                <div class="matchup-vs">VS</div>
+                                <div class="matchup-team" id="thirdTeam2">
+                                    <img src="" alt="" class="matchup-flag">
+                                    <span class="matchup-name">--</span>
+                                </div>
+                            </div>
+
+                            <div class="matchup-probability-bar">
+                                <div class="prob-segment win-a" id="thirdProbBarA" style="width: 33%">--%</div>
+                                <div class="prob-segment draw" id="thirdProbBarDraw" style="width: 34%">--%</div>
+                                <div class="prob-segment win-b" id="thirdProbBarB" style="width: 33%">--%</div>
+                            </div>
+                            <div class="prob-labels-legend">
+                                <span>Victoria A</span>
+                                <span>Empate</span>
+                                <span>Victoria B</span>
+                            </div>
+
+                            <div class="prediction-outcome-details">
+                                <div class="expected-score-box">
+                                    <span class="box-title">Marcador Estimado</span>
+                                    <span class="box-score" id="thirdExpectedScore">-- - --</span>
+                                </div>
+                                <div class="outcome-winner-box">
+                                    <span class="box-title">Ganador Pronosticado</span>
+                                    <span class="box-winner-badge" id="thirdPredictedWinner">--</span>
+                                </div>
+                            </div>
+
+                            <div class="prediction-justification-box">
+                                <h5>Justificación Estadística del Algoritmo</h5>
+                                <p id="thirdJustificationText">Calculando...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Match Simulator -->
+                    <div class="section-title-wrapper mt-5">
+                        <h3>Simulador de Enfrentamientos Personalizado</h3>
+                        <p>Selecciona dos combinados nacionales cualesquiera y simula un enfrentamiento instantáneo</p>
+                    </div>
+
+                    <div class="custom-simulator-card card">
+                        <div class="sim-selector-row">
+                            <div class="sim-team-selector">
+                                <label for="simSelectTeam1">Equipo Local</label>
+                                <select id="simSelectTeam1" class="styled-select">
+                                    <!-- Populated via JS -->
+                                </select>
+                            </div>
+                            <div class="sim-icon-wrap">
+                                <i data-lucide="swords" class="swords-icon"></i>
+                            </div>
+                            <div class="sim-team-selector">
+                                <label for="simSelectTeam2">Equipo Visitante</label>
+                                <select id="simSelectTeam2" class="styled-select">
+                                    <!-- Populated via JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="sim-action-row">
+                            <button class="btn btn-primary btn-large" id="btnRunSimulation">
+                                <i data-lucide="play"></i> Simular Partido
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Sim Result Area -->
+                        <div class="sim-result-area" id="simResultArea" style="display: none;">
+                            <hr class="sim-divider">
+                            <div class="sim-result-grid">
+                                <div class="sim-score-board">
+                                    <div class="sim-score-team">
+                                        <img src="" id="simResultFlag1" alt="" class="sim-flag">
+                                        <h4 id="simResultName1">--</h4>
+                                    </div>
+                                    <div class="sim-score-display">
+                                        <span id="simResultGoals1" class="score-num">0</span>
+                                        <span class="score-dash">-</span>
+                                        <span id="simResultGoals2" class="score-num">0</span>
+                                    </div>
+                                    <div class="sim-score-team">
+                                        <img src="" id="simResultFlag2" alt="" class="sim-flag">
+                                        <h4 id="simResultName2">--</h4>
+                                    </div>
+                                </div>
+
+                                <div class="sim-probabilities">
+                                    <h5>Distribución de Probabilidades Calculadas</h5>
+                                    <div class="prob-progress-container">
+                                        <div class="prob-progress-label">
+                                            <span id="simProbName1">Victoria Local</span>
+                                            <span id="simProbVal1">0%</span>
+                                        </div>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar-fill win-a" id="simProbBar1" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="prob-progress-container">
+                                        <div class="prob-progress-label">
+                                            <span>Empate</span>
+                                            <span id="simProbValDraw">0%</span>
+                                        </div>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar-fill draw" id="simProbBarDraw" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="prob-progress-container">
+                                        <div class="prob-progress-label">
+                                            <span id="simProbName2">Victoria Visitante</span>
+                                            <span id="simProbVal2">0%</span>
+                                        </div>
+                                        <div class="progress-bar-wrap">
+                                            <div class="progress-bar-fill win-b" id="simProbBar2" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sim-details-footer">
+                                <div class="sim-winner-callout">
+                                    <span>Pronóstico de Resultado:</span>
+                                    <strong id="simWinnerResultText">--</strong>
+                                </div>
+                                <div class="sim-justification">
+                                    <h5>Análisis Táctico y Probabilístico:</h5>
+                                    <p id="simJustificationText">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. FUENTES UTILIZADAS SCREEN -->
+                <section id="view-fuentes" class="view-section">
+                    <div class="card resources-card">
+                        <h3><i data-lucide="check-square"></i> Fuentes Estadísticas Oficiales</h3>
+                        <p class="card-subtitle">Este sistema se nutre exclusivamente de información verídica, contrastada y libre de especulaciones.</p>
+                        
+                        <div class="sources-list-container" id="sourcesListContainer">
+                            <!-- Populated via JS -->
+                        </div>
+
+                        <div class="system-reset-box mt-5">
+                            <h4>Mantenimiento del Sistema</h4>
+                            <p>Si deseas restaurar los datos iniciales y borrar todos los cambios manuales o archivos importados del almacenamiento local, haz clic a continuación:</p>
+                            <button class="btn btn-secondary text-danger" id="btnResetSystem">
+                                <i data-lucide="rotate-ccw"></i> Restaurar Datos de Fábrica
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification Component -->
+    <div class="toast" id="systemToast">
+        <i data-lucide="info" class="toast-icon" id="toastIcon"></i>
+        <div class="toast-message" id="toastMessage">Mensaje del sistema</div>
+    </div>
+
+    <!-- Scripts (Netlify relative paths) -->
+    <script src="./app/data.js"></script>
+    <script src="./predictor/predictor.js"></script>
+    <script src="./app/app.js"></script>
+</body>
+</html>
